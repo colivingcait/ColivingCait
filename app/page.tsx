@@ -4,6 +4,7 @@ import RevealObserver from "@/components/RevealObserver";
 import WorkWithMe from "@/components/WorkWithMe";
 import NewsletterCaptureForm from "@/components/NewsletterCaptureForm";
 import { CK_TAGS } from "@/lib/convertkit";
+import { getPost } from "@/lib/blog";
 import {
   ATLANTA_WOMEN_INVESTORS_URL,
   EVENTBRITE_ORGANIZER_URL,
@@ -28,6 +29,13 @@ const tickerItems = [
   "100+ Residents",
   "500+ Women in Coliving",
   "First summit for women in coliving",
+];
+
+// Blog posts featured on the homepage, in order.
+const featuredPostSlugs = [
+  "how-to-become-a-padsplit-host",
+  "is-padsplit-worth-it-for-hosts",
+  "how-much-can-you-make-with-padsplit",
 ];
 
 export default function HomePage() {
@@ -175,6 +183,53 @@ export default function HomePage() {
                 +$1,500/mo cashflow
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== HOST BLOG ===== */}
+      <section className="px-8 lg:px-[60px] py-24 lg:py-[120px] bg-cream">
+        <div className="mx-auto max-w-[1320px]">
+          <div className="reveal grid items-end gap-6 lg:gap-[60px] lg:grid-cols-2 mb-12 lg:mb-14">
+            <div>
+              <span className="eyebrow">The Host Blog</span>
+              <h2
+                className="font-heading font-normal tracking-[-0.02em] text-charcoal leading-[1.1]"
+                style={{ fontSize: "clamp(30px, 3vw, 44px)" }}
+              >
+                Thinking about becoming a{" "}
+                <em className="italic text-gold font-light">PadSplit host?</em>
+              </h2>
+            </div>
+            <div>
+              <p className="text-[15px] text-warmgray leading-[1.8] mb-5">
+                Straight answers on fees, income, setup and running a coliving house, from my own Atlanta
+                homes on PadSplit.
+              </p>
+              <Link href="/blog" className="btn-outline">
+                Read the blog
+              </Link>
+            </div>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {featuredPostSlugs
+              .map((slug) => getPost(slug))
+              .filter((p): p is NonNullable<typeof p> => Boolean(p))
+              .map((p, i) => (
+                <Link
+                  key={p.slug}
+                  href={`/blog/${p.slug}`}
+                  className={`reveal reveal-d${i + 1} group flex flex-col p-9 bg-white border border-soft transition-all duration-500 hover:border-brand hover:-translate-y-1 hover:shadow-card`}
+                >
+                  <span className="text-[10px] tracking-eyebrow uppercase text-gold mb-4">
+                    {p.category} · {p.readMinutes} min read
+                  </span>
+                  <h3 className="font-heading font-medium text-[23px] leading-[1.2] text-charcoal mb-3 group-hover:text-gold-dark transition-colors">
+                    {p.title}
+                  </h3>
+                  <p className="text-sm leading-[1.75] text-warmgray">{p.description}</p>
+                </Link>
+              ))}
           </div>
         </div>
       </section>

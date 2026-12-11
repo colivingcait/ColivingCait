@@ -70,3 +70,10 @@ export const SHOW_LISTINGS = false;
  *  of the sitemap. Flip to true to bring them back. /calculator URLs still
  *  resolve, so links inside the course lessons keep working. */
 export const SHOW_CALCULATORS = false;
+
+/** Caitlyn's PadSplit host referral link. Every "become a PadSplit host"
+ *  button on the blog points here. NEXT_PUBLIC_PADSPLIT_REFERRAL_URL
+ *  overrides it if the link ever changes. */
+export const PADSPLIT_REFERRAL_URL = (
+  process.env.NEXT_PUBLIC_PADSPLIT_REFERRAL_URL ?? "https://www.padsplit.com/hosts?referral=CDDD2DE3&ref_source=link&ref_role=host"
+).trim();
