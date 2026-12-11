@@ -13,6 +13,7 @@ const navigateA = [
   { href: "/buy-and-sell", label: "Buy & Sell" },
   { href: "/what-is-coliving", label: "What Is Coliving" },
   { href: "/partner-with-me", label: "Partner" },
+  { href: "/blog", label: "PadSplit Host Blog" },
 ];
 
 const navigateB = [
