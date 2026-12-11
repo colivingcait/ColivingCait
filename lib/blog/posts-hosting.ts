@@ -635,7 +635,7 @@ For most new coliving investors, PadSplit is the faster, simpler way to start. Y
       "PadSplit Atlanta",
       "PadSplit host Atlanta",
       "coliving Atlanta",
-      "rooms for rent Atlanta investor",
+      "coliving investor Atlanta",
       "rent by the room Atlanta",
     ],
     takeaways: [
