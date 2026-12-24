@@ -6,10 +6,24 @@ import JsonLd, {
   faqSchema,
   graph,
 } from "@/components/JsonLd";
-import { formatDate, getAllPosts, getPost } from "@/lib/blog";
+import { formatDate, getAllPosts, getPost, type PostTopic } from "@/lib/blog";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 type Props = { params: { slug: string } };
+
+const numbersCta = {
+  heading: "Want a second set of eyes on your numbers?",
+  body: "I'll tell you what your house could sell for and what it does for you as a rental, so you can compare the two.",
+};
+
+const ctas: Record<PostTopic, { heading: string; body: string }> = {
+  "Moving to or from Atlanta": {
+    heading: "Moving to or from Atlanta?",
+    body: "Tell me your dates and where you're headed. I'll help you plan the sale, the purchase, or both.",
+  },
+  "Sell or keep": numbersCta,
+  "Being a landlord": numbersCta,
+};
 
 export const dynamicParams = false;
 
@@ -41,6 +55,7 @@ export default function BlogPostPage({ params }: Props) {
   const post = getPost(params.slug);
   if (!post) notFound();
 
+  const cta = ctas[post.topic];
   const related = getAllPosts()
     .filter((p) => p.slug !== post.slug)
     .sort((a, b) => Number(b.topic === post.topic) - Number(a.topic === post.topic))
@@ -105,11 +120,10 @@ export default function BlogPostPage({ params }: Props) {
 
           <div className="bg-charcoal p-8 lg:p-10 my-12">
             <h2 className="!text-white text-[28px] mb-3">
-              Want a second set of eyes on your numbers?
+              {cta.heading}
             </h2>
             <p className="text-cream text-[15px] mb-7">
-              I&apos;ll tell you what your house could sell for and what it does
-              for you as a rental, so you can compare the two.
+              {cta.body}
             </p>
             <a href="/book" className="btn-gold">
               Book a Call

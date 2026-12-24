@@ -3,9 +3,9 @@ import JsonLd, { breadcrumbSchema, graph } from "@/components/JsonLd";
 import { getAllPosts, type PostTopic } from "@/lib/blog";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
-const title = "Atlanta Landlord & Home Seller Guides";
+const title = "Atlanta Moving, Selling & Landlord Guides";
 const description =
-  "Plain answers for Atlanta landlords and homeowners: whether to sell or keep a rental, taxes when you sell, selling with tenants, and Georgia landlord rules.";
+  "Plain answers about moving to or from Atlanta, selling a house or a rental in Georgia, property taxes, and what Georgia landlords need to know.";
 
 export const metadata = {
   title,
@@ -14,7 +14,11 @@ export const metadata = {
   openGraph: { title, description, url: "/blog", images: [DEFAULT_OG_IMAGE] },
 };
 
-const topics: PostTopic[] = ["Sell or keep", "Being a landlord"];
+const topics: PostTopic[] = [
+  "Moving to or from Atlanta",
+  "Sell or keep",
+  "Being a landlord",
+];
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
@@ -35,11 +39,11 @@ export default function BlogIndexPage() {
             className="tracking-[-0.025em] leading-[1.06] max-w-[760px] mb-6"
             style={{ fontSize: "clamp(38px, 4.4vw, 60px)" }}
           >
-            Straight answers for Atlanta <em>landlords and sellers.</em>
+            Straight answers about <em>Atlanta real estate.</em>
           </h1>
           <p className="text-[17px] leading-[1.85] max-w-[620px]">
-            What to weigh, what it costs, and what Georgia&apos;s rules say, from
-            a Realtor who owns rentals too.
+            Moving here, moving away, selling, or renting it out: what to weigh,
+            what it costs, and what Georgia&apos;s rules say.
           </p>
         </div>
       </section>

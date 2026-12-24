@@ -5,7 +5,10 @@ import { marked } from "marked";
 
 // Blog posts are markdown files in content/blog/<slug>.md. Adding a file is
 // enough: the index, the post page and the sitemap all read this folder.
-export type PostTopic = "Sell or keep" | "Being a landlord";
+export type PostTopic =
+  | "Moving to or from Atlanta"
+  | "Sell or keep"
+  | "Being a landlord";
 
 export type PostMeta = {
   slug: string;
