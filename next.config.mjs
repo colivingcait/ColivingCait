@@ -17,11 +17,17 @@ const nextConfig = {
   // PostHog's API paths end in "/", which Next would otherwise redirect.
   skipTrailingSlashRedirect: true,
   async redirects() {
-    return legacyPropertyRedirects.map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }));
+    return [
+      ...legacyPropertyRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+      // The QR code on yard signs is callcaitlyn.com/1, kept short so the code
+      // is simple to cut. Never remove this: the signs can't be changed.
+      // Temporary on purpose, so phones don't remember an old destination.
+      { source: "/:code(\\d{1,4})", destination: `${CRM}/see/:code`, permanent: false },
+    ];
   },
   // Private audit intake pages: never indexed or cached, and their URL (the
   // lead's only key) is never sent to other sites as a referrer.
