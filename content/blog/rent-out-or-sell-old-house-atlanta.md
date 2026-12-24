@@ -3,6 +3,7 @@ title: "Should I rent out my old house or sell it when I move?"
 description: "Moving and not sure what to do with your Atlanta house? The three-year tax window, losing your homestead exemption, and a simple test for whether it makes a good rental."
 topic: "Sell or keep"
 date: "2026-12-24"
+updated: "2026-12-24"
 answer: "Rent it if market rent covers the full cost of owning it, including repairs, and you want to be a landlord. Sell if it doesn't, or if you have a large gain and won't need the house again. There's a deadline to know about: after you move out you generally have about three years to sell and still use the home sale tax exclusion of up to $250,000, or $500,000 for a married couple."
 faqs:
   - q: "How long can I rent out my house before I lose the capital gains exclusion?"
@@ -16,6 +17,8 @@ sources:
     url: "https://www.irs.gov/publications/p523"
   - name: "IRS Publication 527, Residential Rental Property"
     url: "https://www.irs.gov/publications/p527"
+  - name: "Georgia General Assembly, summary of 2026 laws (SB 566)"
+    url: "https://www.legis.ga.gov/api/document/docs/default-source/legislative-counsel-document-library/sumdoc2026-edit.pdf?sfvrsn=6257533e_2"
   - name: "DeKalb County Tax Commissioner, homestead exemption information"
     url: "https://dekalbtax.org/wp-content/uploads/homestead-exemption-information.pdf"
 ---
@@ -38,6 +41,8 @@ If rent covers all that, you have a real option. If you're short every month, as
 ## Know what happens to your property taxes
 
 In DeKalb County, the homestead exemption is only for the home you live in, and rentals don't qualify. The county also freezes the assessment on homes with the exemption for county taxes, and that protection ends too. If you've been there a long time, the jump can be large. Look at your current bill, find the exemption lines, and see what it would be without them. Other counties have their own rules.
+
+Tell the county when you move out, too. A 2026 Georgia law requires owners to report that they no longer qualify, by the last day to appeal that year's assessment notice, and there's a penalty for not doing it.
 
 ## The three-year window
 
