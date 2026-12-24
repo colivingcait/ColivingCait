@@ -23,6 +23,7 @@ const navigateB = [
   ...(SHOW_CALCULATORS ? [{ href: "/calculator", label: "Calculators" }] : []),
   { href: "/grow-with-me", label: "Grow With Me at KW" },
   { href: "/learn", label: "Learn" },
+  { href: "/blog", label: "Blog" },
 ];
 
 function FooterLink({
