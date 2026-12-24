@@ -220,3 +220,41 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
     })),
   };
 }
+
+/** Blog post. Author and publisher point at the site-wide entities. */
+export function articleSchema(post: {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  updated: string;
+}) {
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": BUSINESS_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: url,
+    image: absoluteUrl("/images/caitlyn-yellow-blazer.jpg"),
+    inLanguage: "en-US",
+  };
+}
+
+/** Questions must match the ones shown on the page. */
+export function faqSchema(slug: string, faqs: Array<{ q: string; a: string }>) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(`/blog/${slug}`)}#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}

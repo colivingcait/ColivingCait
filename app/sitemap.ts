@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/blog";
 import { courses } from "@/lib/courses";
 import { SHOW_CALCULATORS, absoluteUrl } from "@/lib/site";
 
@@ -21,6 +22,7 @@ const staticRoutes: Array<{
   { path: "/calculator/coliving", changeFrequency: "yearly", priority: 0.7 },
   { path: "/calculator/pro-forma", changeFrequency: "yearly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/community", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
 ];
@@ -45,5 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...coursePages];
+  const blogPages: MetadataRoute.Sitemap = getAllPosts().map((p) => ({
+    url: absoluteUrl(`/blog/${p.slug}`),
+    lastModified: p.updated,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...pages, ...coursePages, ...blogPages];
 }

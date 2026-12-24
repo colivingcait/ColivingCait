@@ -504,3 +504,22 @@
     margin-left: 0;
   }
 }
+
+/* Blog post body. Styles the HTML that lib/blog.ts makes from markdown. */
+.article { font-size: 17px; line-height: 1.8; }
+.article h2 { font-size: clamp(26px, 2.6vw, 34px); margin: 48px 0 16px; }
+.article h3 { font-size: 23px; font-weight: 500; margin: 32px 0 10px; }
+.article p { margin-bottom: 20px; }
+.article ul, .article ol { margin: 0 0 24px; padding-left: 24px; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li { margin-bottom: 10px; }
+.article li::marker { color: var(--gold); }
+.article strong { font-weight: 500; color: var(--charcoal); }
+.article a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 3px; }
+.article table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 28px; font-size: 15px; }
+.article th, .article td { text-align: left; vertical-align: top; padding: 12px 20px 12px 0; border-bottom: 1px solid var(--border); }
+.article th { font-weight: 500; color: var(--charcoal); }
+.article thead:not(:has(th:not(:empty))) { display: none; }
+.article-notes { font-size: 14px; }
+.article-notes h2 { font-size: 24px; margin-top: 0; }

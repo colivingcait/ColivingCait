@@ -13,6 +13,8 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.105.4",
     "framer-motion": "11.3.19",
+    "gray-matter": "^4.0.3",
+    "marked": "^14.1.4",
     "next": "14.2.15",
     "next-auth": "^4.24.14",
     "nodemailer": "^7.0.13",
